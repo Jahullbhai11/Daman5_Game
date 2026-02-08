@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daman 5 - Game</title>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+    <style>
+        body { background-color: #f7f8ff; font-family: Arial; margin: 0; padding: 0; }
+        .header { background: #ff4d4d; padding: 20px; text-align: center; color: white; border-bottom-left-radius: 20px; border-bottom-right-radius: 20px; font-weight: bold; font-size: 22px; }
+        .wallet-box { background: white; margin: -30px 20px 0; padding: 20px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); text-align: center; }
+        .balance { font-size: 32px; font-weight: bold; color: #333; margin: 10px 0; }
+        .btn-group { display: flex; justify-content: space-around; margin-top: 15px; }
+        .btn { padding: 12px 30px; border-radius: 25px; border: none; color: white; font-weight: bold; cursor: pointer; }
+        .withdraw { background-color: #ff4d4d; } .deposit { background-color: #4cd964; }
+        .timer-section { background: white; margin: 20px; padding: 15px; border-radius: 15px; text-align: center; border-left: 5px solid #ff4d4d; }
+        .timer-display { font-size: 35px; color: #ff4d4d; font-weight: bold; }
+        .bet-buttons { display: flex; justify-content: center; gap: 10px; margin-top: 20px; }
+        .color-btn { width: 90px; height: 40px; border-radius: 5px; border: none; color: white; font-weight: bold; cursor: pointer; }
+        .green { background-color: #4cd964; } .violet { background-color: #9c27b0; } .red { background-color: #ff4d4d; }
+    </style>
+</head>
+<body>
+    <div class="header">Daman 5</div>
+    <div class="wallet-box">
+        <div style="color: #888; font-size: 14px;">Wallet balance</div>
+        <div class="balance">₹ <span id="balance">1.11</span></div>
+        <div class="btn-group">
+            <button class="btn withdraw">Withdraw</button>
+            <button class="btn deposit">Deposit</button>
+        </div>
+    </div>
+    <div class="timer-section">
+        <div style="font-weight: bold; color: #333;">TrxWinGo 1 Min</div>
+        <div class="timer-display" id="timer">00:00:60</div>
+        <div style="color: #888; font-size: 12px;">Period: <span id="period">202602081030</span></div>
+    </div>
+    <div class="bet-buttons">
+        <button class="color-btn green">Green</button>
+        <button class="color-btn violet">Violet</button>
+        <button class="color-btn red">Red</button>
+    </div>
+    <script>
+        const firebaseConfig = {
+            apiKey: "AiZaSyDvHN sxc2Hgu7cIChWM8PQp_ijrqf0DyUg",
+            authDomain: "daman-5.firebaseapp.com",
+            projectId: "daman-5",
+            databaseURL: "https://daman-5-default-rtdb.firebaseio.com/",
+            storageBucket: "daman-5.firebasestorage.app",
+            appId: "1:1094657676430:web:0582e2d7849b053f7da5df"
+        };
+        firebase.initializeApp(firebaseConfig);
+        let timeLeft = 60;
+        setInterval(() => {
+            if(timeLeft <= 0) timeLeft = 60;
+            timeLeft--;
+            document.getElementById('timer').innerText = `00:00:${timeLeft < 10 ? '0'+timeLeft : timeLeft}`;
+        }, 1000);
+    </script>
+</body>
+</html>
